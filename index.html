@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amador · Finanzas personales</title>
+<meta name="description" content="Acompañamiento en finanzas personales en Lima. Ordena tu dinero, arma un plan realista y sostenlo en el tiempo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F1EBDF;
+    --cream-2:#E9E0D0;
+    --paper:#FBF8F1;
+    --forest:#1C3A2A;
+    --forest-600:#2C5540;
+    --forest-500:#3B6B50;
+    --mint:#A9D2B8;
+    --mint-200:#CFE6D5;
+    --mint-050:#E6F1E8;
+    --muted:#5C6C60;
+    --line:rgba(28,58,42,0.13);
+    --line-strong:rgba(28,58,42,0.22);
+
+    --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+    --font-body:'Instrument Sans',system-ui,sans-serif;
+
+    --maxw:1180px;
+    --gutter:clamp(1.25rem,5vw,3.5rem);
+    --section-y:clamp(5rem,11vw,9rem);
+    --radius:20px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  body{
+    font-family:var(--font-body);
+    background:var(--cream);
+    color:var(--forest);
+    line-height:1.65;
+    font-size:1.0625rem;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+  .eyebrow{
+    font-size:.7rem;
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    font-weight:600;
+    color:var(--forest-500);
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--forest-500);
+    display:inline-block;
+  }
+
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.04;letter-spacing:-.02em}
+
+  .btn{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:.95rem;
+    border:none;
+    cursor:pointer;
+    border-radius:100px;
+    padding:.95rem 1.7rem;
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+    transition:transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .btn--solid{background:var(--forest);color:var(--cream)}
+  .btn--solid:hover{background:var(--forest-600);transform:translateY(-2px);box-shadow:0 12px 26px rgba(28,58,42,.22)}
+  .btn--ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+  .btn--ghost:hover{background:var(--mint-050);transform:translateY(-2px)}
+  .btn .arrow{transition:transform .25s ease}
+  .btn:hover .arrow{transform:translate(3px,-3px)}
+
+  :focus-visible{outline:2.5px solid var(--forest-600);outline-offset:3px;border-radius:4px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    transition:background .3s ease, box-shadow .3s ease, backdrop-filter .3s ease;
+  }
+  header.scrolled{
+    background:rgba(241,235,223,.82);
+    backdrop-filter:blur(12px);
+    box-shadow:0 1px 0 var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-block:1.15rem;
+  }
+  .brand{display:flex;flex-direction:column;line-height:1.05}
+  .brand b{font-family:var(--font-display);font-weight:600;font-size:1.35rem;letter-spacing:-.02em}
+  .brand span{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a.link{font-size:.92rem;font-weight:500;color:var(--forest);position:relative;padding-block:.2rem}
+  .nav-links a.link::after{
+    content:"";position:absolute;left:0;bottom:-2px;height:1.5px;width:0;background:var(--forest);transition:width .3s ease;
+  }
+  .nav-links a.link:hover::after{width:100%}
+
+  .menu-btn{display:none;background:none;border:none;cursor:pointer;padding:.5rem;color:var(--forest)}
+  .menu-btn svg{display:block}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:clamp(2.5rem,6vw,5rem);padding-bottom:var(--section-y);position:relative}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.35fr .65fr;gap:clamp(2rem,5vw,4.5rem)}}
+
+  .hero h1{
+    font-size:clamp(2.7rem,7.4vw,5.6rem);
+    font-weight:300;
+    margin:1.4rem 0 1.5rem;
+    max-width:14ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--forest-500)}
+  .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:46ch;margin-bottom:2.2rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.9rem}
+
+  /* growth signature */
+  .signature{display:flex;justify-content:center}
+  .signature svg{width:min(78vw,320px);height:auto;overflow:visible}
+  .stem{fill:none;stroke:var(--forest);stroke-width:2.2;stroke-linecap:round}
+  .leaf{transform-box:fill-box;transform-origin:center}
+  .leaf-fill{fill:var(--mint)}
+  .leaf-line{fill:none;stroke:var(--forest-500);stroke-width:1.6;stroke-linecap:round}
+  .bud{fill:var(--mint-200);stroke:var(--forest);stroke-width:2}
+
+  @media(prefers-reduced-motion:no-preference){
+    .stem{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.1s .25s cubic-bezier(.6,0,.25,1) forwards}
+    .leaf,.bud{opacity:0;transform:scale(.2);animation:pop .7s forwards cubic-bezier(.34,1.56,.64,1)}
+    .leaf.l1{animation-delay:1.15s}
+    .leaf.l2{animation-delay:1.45s}
+    .leaf.l3{animation-delay:1.75s}
+    .bud{animation-delay:2.1s}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @keyframes pop{to{opacity:1;transform:scale(1)}}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1)}
+    .reveal.in{opacity:1;transform:none}
+    .hero .reveal{animation:heroUp .9s .1s both cubic-bezier(.16,1,.3,1);opacity:1;transform:none}
+    .hero .d1{animation-delay:.15s}
+    .hero .d2{animation-delay:.3s}
+    .hero .d3{animation-delay:.45s}
+    @keyframes heroUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  }
+
+  /* ---------- Section shells ---------- */
+  section{padding-block:var(--section-y)}
+  .sec-head{max-width:60ch;margin-bottom:clamp(2.5rem,5vw,4rem)}
+  .sec-head h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:300;margin:1.1rem 0 .9rem}
+  .sec-head p{color:var(--muted);max-width:52ch}
+
+  /* ---------- Servicios ---------- */
+  .services{background:var(--paper)}
+  .cards{display:grid;grid-template-columns:1fr;gap:1.1rem}
+  @media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:clamp(1.7rem,3vw,2.4rem);
+    display:flex;flex-direction:column;gap:.85rem;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease, background .3s ease;
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;height:100%;width:4px;background:var(--mint);
+    transform:scaleY(0);transform-origin:top;transition:transform .35s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(28,58,42,.12);border-color:transparent}
+  .card:hover::before{transform:scaleY(1)}
+  .card .idx{font-family:var(--font-display);font-size:.85rem;color:var(--forest-500);letter-spacing:.1em;font-weight:600}
+  .card h3{font-size:1.45rem;font-weight:500;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:1rem}
+  .card .tag{
+    margin-top:auto;font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;font-weight:600;color:var(--forest-500);
+    display:inline-flex;align-items:center;gap:.5rem;
+  }
+
+  /* ---------- Método ---------- */
+  .metodo{background:var(--forest);color:var(--cream)}
+  .metodo .eyebrow{color:var(--mint)}
+  .metodo .eyebrow::before{background:var(--mint)}
+  .metodo .sec-head h2{color:var(--cream)}
+  .metodo .sec-head p{color:rgba(241,235,223,.72)}
+  .steps{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr);gap:0}}
+  .step{
+    padding:1.8rem 0;
+    border-top:1px solid rgba(233,224,208,.2);
+  }
+  @media(min-width:760px){
+    .step{padding:2rem 1.6rem 0 0;border-top:1px solid rgba(233,224,208,.25);border-right:1px solid rgba(233,224,208,.14)}
+    .step:last-child{border-right:none;padding-right:0}
+  }
+  .step .num{font-family:var(--font-display);font-size:2.6rem;font-weight:300;color:var(--mint);line-height:1;margin-bottom:1rem;display:block}
+  .step h3{font-size:1.25rem;font-weight:500;color:var(--cream);margin-bottom:.5rem}
+  .step p{color:rgba(241,235,223,.72);font-size:.98rem}
+
+  /* ---------- Sobre mí ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  @media(min-width:900px){.about-grid{grid-template-columns:.85fr 1.15fr}}
+  .about-card{
+    background:var(--mint-050);
+    border-radius:var(--radius);
+    padding:clamp(1.8rem,3vw,2.6rem);
+    border:1px solid var(--line);
+  }
+  .about-card .name{font-family:var(--font-display);font-size:1.7rem;font-weight:500;margin-bottom:.2rem}
+  .about-card .role{color:var(--muted);font-size:.95rem;margin-bottom:1.6rem}
+  .facts{list-style:none;display:flex;flex-direction:column;gap:.9rem}
+  .facts li{display:flex;gap:.8rem;font-size:.98rem;align-items:baseline}
+  .facts li .k{color:var(--forest-500);font-weight:600;min-width:104px;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+  .about-body h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:300;margin:1rem 0 1.4rem;max-width:16ch}
+  .about-body p{color:var(--muted);margin-bottom:1.1rem;max-width:56ch}
+  .about-body p strong{color:var(--forest);font-weight:600}
+
+  /* ---------- Contacto ---------- */
+  .contact{background:var(--cream-2)}
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:clamp(2rem,5vw,4rem)}
+  @media(min-width:880px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+  .contact-info h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:300;margin:1.1rem 0 1rem;max-width:12ch}
+  .contact-info p{color:var(--muted);max-width:40ch;margin-bottom:2rem}
+  .direct{display:flex;flex-direction:column;gap:1rem;margin-top:1rem}
+  .direct a{display:inline-flex;align-items:center;gap:.7rem;font-weight:500;font-size:1.02rem;width:fit-content}
+  .direct a:hover{color:var(--forest-500)}
+  .direct .dot{width:34px;height:34px;border-radius:50%;background:var(--mint-050);display:grid;place-items:center;border:1px solid var(--line);flex-shrink:0}
+
+  form{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.6rem,3vw,2.4rem)}
+  .field{margin-bottom:1.3rem}
+  .field label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest-500);margin-bottom:.5rem}
+  .field input,.field textarea,.field select{
+    width:100%;font-family:var(--font-body);font-size:1rem;color:var(--forest);
+    background:var(--cream);border:1px solid var(--line-strong);border-radius:12px;
+    padding:.85rem 1rem;transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .field textarea{resize:vertical;min-height:130px}
+  .field input:focus,.field textarea:focus,.field select:focus{
+    outline:none;border-color:var(--forest-500);background:var(--paper);box-shadow:0 0 0 3px var(--mint-050);
+  }
+  .field .err{color:#9b3320;font-size:.82rem;margin-top:.4rem;display:none}
+  .field.invalid input,.field.invalid textarea,.field.invalid select{border-color:#c0563d}
+  .field.invalid .err{display:block}
+  form .btn--solid{width:100%;justify-content:center;margin-top:.4rem}
+  .form-note{font-size:.8rem;color:var(--muted);margin-top:1rem;text-align:center}
+  .form-success{
+    display:none;text-align:center;padding:2rem 1rem;
+  }
+  .form-success.show{display:block;animation:heroUp .5s both}
+  .form-success .check{width:56px;height:56px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 1.2rem}
+  .form-success h3{font-size:1.5rem;font-weight:500;margin-bottom:.5rem}
+  .form-success p{color:var(--muted);max-width:34ch;margin-inline:auto}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--forest);color:var(--cream);padding-block:clamp(3.5rem,7vw,5rem) 2rem}
+  .foot-top{display:grid;grid-template-columns:1fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(233,224,208,.16)}
+  @media(min-width:760px){.foot-top{grid-template-columns:1.4fr 1fr 1fr}}
+  .foot-brand b{font-family:var(--font-display);font-size:1.5rem;font-weight:600}
+  .foot-brand p{color:rgba(241,235,223,.66);margin-top:.7rem;max-width:34ch;font-size:.95rem}
+  .foot-col h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--mint);margin-bottom:1.1rem;font-weight:600}
+  .foot-col a,.foot-col span{display:block;color:rgba(241,235,223,.8);font-size:.95rem;margin-bottom:.7rem;width:fit-content;transition:color .2s ease}
+  .foot-col a:hover{color:var(--mint)}
+  .foot-bottom{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-top:2rem;color:rgba(241,235,223,.55);font-size:.82rem}
+  .foot-bottom p{max-width:60ch}
+
+  /* ---------- Mobile nav ---------- */
+  @media(max-width:860px){
+    .menu-btn{display:block}
+    .nav-links{
+      position:fixed;inset:0 0 0 auto;width:min(80vw,320px);
+      background:var(--paper);flex-direction:column;align-items:flex-start;justify-content:flex-start;
+      padding:6rem 2rem 2rem;gap:1.6rem;
+      transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+      box-shadow:-20px 0 60px rgba(28,58,42,.18);z-index:60;
+    }
+    .nav-links.open{transform:translateX(0)}
+    .nav-links a.link{font-size:1.2rem}
+    .nav-links .btn{width:100%;justify-content:center;margin-top:.5rem}
+    .nav-backdrop{position:fixed;inset:0;background:rgba(28,58,42,.35);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:55}
+    .nav-backdrop.show{opacity:1;pointer-events:auto}
+  }
+  @media(min-width:861px){.menu-btn,.nav-backdrop{display:none}}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Amador, finanzas personales">
+      <b>Amador</b>
+      <span>Finanzas personales</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#servicios" class="link">Servicios</a>
+      <a href="#metodo" class="link">Cómo trabajo</a>
+      <a href="#sobre-mi" class="link">Sobre mí</a>
+      <a href="#contacto" class="btn btn--solid">Agenda una conversación<span class="arrow" aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow reveal d1">Lima, Perú · desde 2015</span>
+        <h1 class="reveal d2">Ordena tu dinero y decide con <em>calma</em>.</h1>
+        <p class="lead reveal d3">Te acompaño a entender tus números, armar un plan que puedas sostener y construir hábitos que se queden contigo. Trabajo claro, a tu ritmo y con los pies en la tierra.</p>
+        <div class="hero-cta reveal d3">
+          <a href="#contacto" class="btn btn--solid">Conversemos<span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="#servicios" class="btn btn--ghost">Ver servicios</a>
+        </div>
+      </div>
+      <div class="signature" aria-hidden="true">
+        <svg viewBox="0 0 300 400" role="img">
+          <path class="stem" pathLength="1" d="M150 396 C 142 320, 168 292, 150 232 C 134 182, 162 150, 150 96 C 144 68, 148 48, 150 34"/>
+          <path class="stem" pathLength="1" d="M150 250 C 128 244, 108 234, 92 218" style="animation-delay:.9s"/>
+          <path class="stem" pathLength="1" d="M150 176 C 174 170, 194 158, 210 142" style="animation-delay:1.2s"/>
+          <path class="stem" pathLength="1" d="M150 108 C 132 102, 118 90, 106 74" style="animation-delay:1.5s"/>
+          <g class="leaf l1">
+            <path class="leaf-fill" d="M92 218 C 70 210, 58 224, 66 244 C 86 244, 98 236, 92 218 Z"/>
+            <path class="leaf-line" d="M92 218 C 82 224, 74 232, 68 242"/>
+          </g>
+          <g class="leaf l2">
+            <path class="leaf-fill" d="M210 142 C 234 132, 248 148, 240 168 C 218 168, 206 160, 210 142 Z"/>
+            <path class="leaf-line" d="M210 142 C 220 148, 228 156, 234 166"/>
+          </g>
+          <g class="leaf l3">
+            <path class="leaf-fill" d="M106 74 C 84 64, 72 80, 80 100 C 100 100, 112 92, 106 74 Z"/>
+            <path class="leaf-line" d="M106 74 C 96 80, 88 88, 82 98"/>
+          </g>
+          <circle class="bud" cx="150" cy="30" r="11"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services" id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow reveal">Servicios</span>
+        <h2 class="reveal">Formas de trabajar juntos</h2>
+        <p class="reveal">Cada persona llega en un momento distinto. Elegimos el punto de partida según lo que necesitas hoy y avanzamos desde ahí.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="idx">01</span>
+          <h3>Diagnóstico financiero</h3>
+          <p>Revisamos juntos tus ingresos, gastos y deudas para ver con claridad dónde estás parado hoy y qué se puede mejorar primero.</p>
+          <span class="tag">Sesión única</span>
+        </article>
+        <article class="card reveal">
+          <span class="idx">02</span>
+          <h3>Plan de ahorro e inversión</h3>
+          <p>Definimos metas concretas y un plan de ahorro que puedas mantener mes a mes, adaptado a tu realidad y no a un manual.</p>
+          <span class="tag">Plan a medida</span>
+        </article>
+        <article class="card reveal">
+          <span class="idx">03</span>
+          <h3>Acompañamiento mensual</h3>
+          <p>Sesiones periódicas para ajustar el plan, resolver dudas y sostener el avance mientras cambian tus circunstancias.</p>
+          <span class="tag">Continuo</span>
+        </article>
+        <article class="card reveal">
+          <span class="idx">04</span>
+          <h3>Talleres y educación financiera</h3>
+          <p>Charlas y talleres para familias y equipos de trabajo que quieren aprender a manejar su dinero con un lenguaje sencillo.</p>
+          <span class="tag">Grupal</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="metodo" id="metodo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow reveal">Cómo trabajo</span>
+        <h2 class="reveal">Cuatro pasos, sin apuros</h2>
+        <p class="reveal">Un proceso ordenado que respeta tu ritmo. Cada etapa se apoya en la anterior, así que siempre sabes en qué punto vas.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="num">01</span>
+          <h3>Conversamos</h3>
+          <p>Me cuentas tu situación y hacia dónde quieres ir. Escucho antes de proponer nada.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">02</span>
+          <h3>Diagnóstico</h3>
+          <p>Ordenamos tus números y encontramos lo que conviene mejorar primero.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">03</span>
+          <h3>Plan</h3>
+          <p>Armamos un plan simple, con metas y plazos que puedas cumplir de verdad.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">04</span>
+          <h3>Acompañamiento</h3>
+          <p>Nos vemos cada cierto tiempo para sostener el avance y ajustar el rumbo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <div class="wrap about-grid">
+      <aside class="about-card reveal">
+        <div class="name">Amador Rivera</div>
+        <div class="role">Educador y asesor en finanzas personales</div>
+        <ul class="facts">
+          <li><span class="k">Base</span><span>Lima, Perú</span></li>
+          <li><span class="k">Experiencia</span><span>Más de 10 años en educación</span></li>
+          <li><span class="k">Enfoque</span><span>Hábitos sostenibles y decisiones claras</span></li>
+          <li><span class="k">Idioma</span><span>Español, presencial y en línea</span></li>
+        </ul>
+      </aside>
+      <div class="about-body">
+        <span class="eyebrow reveal">Sobre mí</span>
+        <h2 class="reveal">Explicar el dinero en un lenguaje que se entienda.</h2>
+        <p class="reveal">Soy Amador Rivera. Enseño y diseño programas de educación en Lima, y desde hace más de diez años ayudo a personas y equipos a tomar mejores decisiones con su dinero.</p>
+        <p class="reveal">Mi enfoque es sencillo. Explico las cosas sin tecnicismos, respeto tu ritmo y construyo contigo hábitos que se sostengan cuando yo ya no esté en la conversación. <strong>No vendo atajos ni productos financieros.</strong> Trabajo para que entiendas cada decisión que tomas y te sientas dueño de tu plan.</p>
+        <p class="reveal">Si algo no aplica a tu caso, te lo digo. Prefiero un plan modesto que puedas cumplir antes que uno ambicioso que abandones en dos meses.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow reveal">Contacto</span>
+        <h2 class="reveal">Conversemos</h2>
+        <p class="reveal">Cuéntame en qué estás y te respondo en menos de 48 horas. La primera conversación es para conocernos y ver si puedo ayudarte.</p>
+        <div class="direct reveal">
+          <a href="mailto:hola@amadorfinanzas.pe">
+            <span class="dot" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            hola@amadorfinanzas.pe
+          </a>
+          <a href="https://wa.me/51999999999" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4-1L3 20l1-5.5a8.5 8.5 0 0 1-1-4A8.38 8.38 0 0 1 11.5 2 8.5 8.5 0 0 1 21 11.5Z"/></svg>
+            </span>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre">
+            <span class="err">Cuéntame tu nombre para saber cómo dirigirme a ti.</span>
+          </div>
+          <div class="field">
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+            <span class="err">Revisa el correo, parece que le falta algo.</span>
+          </div>
+          <div class="field">
+            <label for="tema">Tema de interés</label>
+            <select id="tema" name="tema">
+              <option value="Diagnóstico financiero">Diagnóstico financiero</option>
+              <option value="Plan de ahorro e inversión">Plan de ahorro e inversión</option>
+              <option value="Acompañamiento mensual">Acompañamiento mensual</option>
+              <option value="Taller o charla">Taller o charla</option>
+              <option value="Aún no lo tengo claro">Aún no lo tengo claro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mensaje">¿En qué te puedo ayudar?</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Escríbeme un par de líneas sobre tu situación."></textarea>
+            <span class="err">Escríbeme al menos unas palabras para entender tu caso.</span>
+          </div>
+          <button type="submit" class="btn btn--solid">Enviar mensaje<span class="arrow" aria-hidden="true">↗</span></button>
+          <p class="form-note">Tus datos solo se usan para responderte. Nada de spam.</p>
+        </form>
+        <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+          <div class="check" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C3A2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>Mensaje recibido</h3>
+          <p>Gracias por escribir. Te respondo a tu correo en menos de 48 horas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <b>Amador</b>
+        <p>Acompañamiento en finanzas personales en Lima. Decisiones claras, hábitos que se sostienen.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegación</h4>
+        <a href="#servicios">Servicios</a>
+        <a href="#metodo">Cómo trabajo</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="foot-col">
+        <h4>Escríbeme</h4>
+        <a href="mailto:hola@amadorfinanzas.pe">hola@amadorfinanzas.pe</a>
+        <a href="https://wa.me/51999999999" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <span>Lima, Perú</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>Este sitio tiene fines educativos e informativos y no constituye asesoría de inversión regulada.</p>
+      <p>© 2026 Amador Rivera</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Header shadow on scroll
+  var header = document.getElementById('header');
+  var onScroll = function(){
+    if(window.scrollY > 24){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Mobile menu
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  var backdrop = document.getElementById('navBackdrop');
+  var setMenu = function(open){
+    navLinks.classList.toggle('open', open);
+    backdrop.classList.toggle('show', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  menuBtn.addEventListener('click', function(){ setMenu(!navLinks.classList.contains('open')); });
+  backdrop.addEventListener('click', function(){ setMenu(false); });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  window.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+
+  // Scroll reveal
+  var reveals = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  // Contact form validation
+  var form = document.getElementById('contactForm');
+  var success = document.getElementById('formSuccess');
+  var setError = function(id, hasError){
+    document.getElementById(id).closest('.field').classList.toggle('invalid', hasError);
+  };
+  var emailOk = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nombre = form.nombre.value.trim();
+    var correo = form.correo.value.trim();
+    var mensaje = form.mensaje.value.trim();
+
+    var eN = nombre.length < 2;
+    var eC = !emailOk(correo);
+    var eM = mensaje.length < 4;
+    setError('nombre', eN);
+    setError('correo', eC);
+    setError('mensaje', eM);
+
+    if(eN || eC || eM){
+      var first = form.querySelector('.field.invalid input, .field.invalid textarea');
+      if(first) first.focus();
+      return;
+    }
+
+    form.style.display = 'none';
+    success.classList.add('show');
+    success.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+  });
+
+  ['nombre','correo','mensaje'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ el.closest('.field').classList.remove('invalid'); });
+  });
+})();
+</script>
+</body>
+</html>
